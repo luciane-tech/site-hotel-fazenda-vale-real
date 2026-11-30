@@ -139,22 +139,23 @@ body.menu-open .mobile-menu a{opacity:1;transform:none}
 .rooms .lead{color:rgba(246,241,231,.65)}
 .rooms .eyebrow{color:var(--gold)}
 .rooms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
-.room{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4.2;transform-style:preserve-3d;transition:transform .2s ease-out;cursor:pointer}
-.room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
-.room:hover img{transform:scale(1.08)}
-.room::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,20,14,.92))}
-.room-info{position:absolute;inset:auto 0 0;padding:2rem;z-index:2;transform:translateZ(40px)}
-.room-num{font-size:.75rem;letter-spacing:.3em;color:var(--gold)}
-.room h3{font-size:2.2rem;margin:.4rem 0 .6rem}
-.room{display:block;color:var(--cream)}
-.room ul{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-.room .book{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.2rem;font-size:.82rem;font-weight:600;color:var(--gold);letter-spacing:.04em}
+.room{position:relative;display:flex;flex-direction:column;color:var(--cream);background:var(--forest-2);border:1px solid rgba(201,164,92,.22);border-radius:var(--radius);padding:2.6rem 2.2rem;overflow:hidden;transition:transform .6s var(--ease),border-color .5s,box-shadow .6s var(--ease)}
+.room::before{content:"";position:absolute;top:0;left:2.2rem;right:2.2rem;height:2px;background:linear-gradient(90deg,var(--gold),var(--terra));transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.room:hover{transform:translateY(-8px);border-color:rgba(201,164,92,.6);box-shadow:0 40px 70px -40px rgba(0,0,0,.7)}
+.room:hover::before{transform:scaleX(1)}
+.room-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2rem}
+.room-big{font-family:var(--serif);font-size:4.4rem;line-height:.8;color:rgba(201,164,92,.35);transition:color .5s}
+.room:hover .room-big{color:var(--gold)}
+.room-num{font-size:.72rem;letter-spacing:.3em;color:var(--gold);font-weight:600;padding:.45rem .9rem;border:1px solid rgba(201,164,92,.4);border-radius:100px}
+.room h3{font-size:2.3rem;margin-bottom:.7rem}
+.room-desc{font-size:.93rem;color:rgba(246,241,231,.68);margin-bottom:1.6rem}
+.room ul{list-style:none;display:grid;gap:.75rem;padding-top:1.4rem;border-top:1px solid rgba(246,241,231,.12);flex:1}
+.room li{display:flex;gap:.7rem;align-items:center;font-size:.9rem;color:rgba(246,241,231,.85)}
+.room li svg{width:18px;height:18px;flex:none;stroke:var(--gold)}
+.room .book{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;margin-top:2rem;padding:.95rem 1.4rem;border-radius:100px;border:1px solid rgba(201,164,92,.55);font-size:.86rem;font-weight:600;color:var(--gold);transition:background .4s,color .4s}
+.room:hover .book{background:var(--gold);color:var(--forest)}
 .room .book svg{width:16px;height:16px;transition:transform .4s var(--ease)}
 .room:hover .book svg{transform:translateX(5px)}
-.room li{font-size:.75rem;padding:.4rem .8rem;border:1px solid rgba(246,241,231,.3);border-radius:100px;background:rgba(10,20,14,.35)}
-.room .arrow{position:absolute;top:1.4rem;right:1.4rem;z-index:2;width:48px;height:48px;border-radius:50%;background:rgba(20,38,28,.55);display:grid;place-items:center;transition:background .4s,transform .6s var(--ease)}
-.room:hover .arrow{background:var(--gold);transform:rotate(-45deg)}
-.room .arrow svg{width:18px}
 
 /* ---------- Experiences ---------- */
 .exp{padding:clamp(6rem,12vw,10rem) 0}
@@ -315,7 +316,6 @@ footer.site a:hover{color:var(--gold)}
 @media (max-width:900px){
   .about-grid,.rv-wrap,.loc-grid{grid-template-columns:1fr}
   .rooms-grid,.pk-grid{grid-template-columns:1fr}
-  .room{aspect-ratio:4/4.4}
   .g-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
   .f-grid{grid-template-columns:1fr 1fr}
   .pk.featured{order:-1}
@@ -473,34 +473,25 @@ footer.site a:hover{color:var(--gold)}
     </div>
     <div class="rooms-grid stagger">
       <a class="room tilt" href="https://wa.me/5551981507256?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20o%20Quarto%20com%20Hidro." target="_blank" rel="noopener">
-        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/12/97/cb/hotel-fazenda-vale-real.jpg?w=800&h=-1&s=1" alt="Quarto com banheira de hidromassagem">
-        <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
-        <div class="room-info">
-          <span class="room-num">01 — PREMIUM</span>
-          <h3>Quarto c/ Hidro</h3>
-          <ul><li>Hidromassagem</li><li>Café da manhã</li><li>Ideal para casais</li></ul>
-          <span class="book">Reservar pelo WhatsApp <svg><use href="#i-arrow"/></svg></span>
-        </div>
+        <div class="room-top"><span class="room-big">01</span><span class="room-num">PREMIUM</span></div>
+        <h3>Quarto c/ Hidro</h3>
+        <p class="room-desc">Nosso quarto mais especial, com banheira de hidromassagem para relaxar depois de um dia na natureza.</p>
+        <ul><li><svg><use href="#i-check"/></svg>Banheira de hidromassagem</li><li><svg><use href="#i-check"/></svg>Café da manhã incluso</li><li><svg><use href="#i-check"/></svg>Ideal para casais</li></ul>
+        <span class="book">Reservar pelo WhatsApp <svg><use href="#i-arrow"/></svg></span>
       </a>
       <a class="room tilt" href="https://wa.me/5551981507256?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20o%20Quarto%20com%20Ar." target="_blank" rel="noopener">
-        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/ad/06/4e/photo1jpg.jpg?w=1100&h=-1&s=1" alt="Quarto com ar-condicionado e vista para o verde">
-        <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
-        <div class="room-info">
-          <span class="room-num">02 — CONFORTO</span>
-          <h3>Quarto c/ Ar</h3>
-          <ul><li>Ar-condicionado</li><li>Vista para a natureza</li><li>Café da manhã</li></ul>
-          <span class="book">Reservar pelo WhatsApp <svg><use href="#i-arrow"/></svg></span>
-        </div>
+        <div class="room-top"><span class="room-big">02</span><span class="room-num">CONFORTO</span></div>
+        <h3>Quarto c/ Ar</h3>
+        <p class="room-desc">Climatizado e aconchegante, com janela para o verde da fazenda. Conforto em qualquer estação.</p>
+        <ul><li><svg><use href="#i-check"/></svg>Ar-condicionado</li><li><svg><use href="#i-check"/></svg>Vista para a natureza</li><li><svg><use href="#i-check"/></svg>Café da manhã incluso</li></ul>
+        <span class="book">Reservar pelo WhatsApp <svg><use href="#i-arrow"/></svg></span>
       </a>
       <a class="room tilt" href="https://wa.me/5551981507256?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20o%20Quarto%20Comum." target="_blank" rel="noopener">
-        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/83/bb/93/hotel-fazenda-vale-real.jpg?w=1200&h=-1&s=1" alt="Prédio dos quartos comuns">
-        <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
-        <div class="room-info">
-          <span class="room-num">03 — CLÁSSICO</span>
-          <h3>Quarto Comum</h3>
-          <ul><li>Simples e aconchegante</li><li>Ótimo custo-benefício</li><li>Famílias</li></ul>
-          <span class="book">Reservar pelo WhatsApp <svg><use href="#i-arrow"/></svg></span>
-        </div>
+        <div class="room-top"><span class="room-big">03</span><span class="room-num">CLÁSSICO</span></div>
+        <h3>Quarto Comum</h3>
+        <p class="room-desc">Simples e acolhedor, perfeito para quem quer aproveitar a fazenda pagando menos.</p>
+        <ul><li><svg><use href="#i-check"/></svg>Simples e aconchegante</li><li><svg><use href="#i-check"/></svg>Ótimo custo-benefício</li><li><svg><use href="#i-check"/></svg>Ótimo para famílias</li></ul>
+        <span class="book">Reservar pelo WhatsApp <svg><use href="#i-arrow"/></svg></span>
       </a>
     </div>
   </div>
