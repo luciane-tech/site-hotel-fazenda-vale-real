@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Fazenda Vale Real · Serra Gaúcha</title>
+<meta name="description" content="Hotel Fazenda Vale Real — o primeiro hotel fazenda do RS, às margens do Rio Caí em Caxias do Sul. Hospedagem de fim de semana e Day Use com passeio a cavalo, banho de rio, pesca, piscina e comida caseira.">
+<meta property="og:title" content="Hotel Fazenda Vale Real · Serra Gaúcha">
+<meta property="og:description" content="Natureza, história e comida caseira às margens do Rio Caí.">
+<meta property="og:image" content="https://hotelfazendavalereal.com/hotelfazendavalereal1.jpg">
+<meta name="theme-color" content="#14261c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#14261c; --forest-2:#1d3527; --moss:#3c5a3f; --sage:#9fb39a;
+  --cream:#f6f1e7; --sand:#ece3d2; --terra:#c2633a; --terra-2:#a84f2a;
+  --gold:#c9a45c; --ink:#1b1b18; --muted:#6c6a62;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1); --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+.container{width:min(1240px,92vw);margin-inline:auto}
+.eyebrow{font-size:.75rem;letter-spacing:.32em;text-transform:uppercase;font-weight:600;color:var(--terra);display:inline-flex;align-items:center;gap:.8rem}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(2.4rem,5vw,4.2rem)}
+h2 em,h1 em{font-style:italic;color:var(--gold)}
+.lead{font-size:1.08rem;color:var(--muted);max-width:56ch}
+section{position:relative}
+
+/* ---------- Preloader ---------- */
+#loader{position:fixed;inset:0;background:var(--forest);z-index:9999;display:grid;place-items:center;transition:clip-path 1.1s var(--ease)}
+#loader.done{clip-path:inset(0 0 100% 0)}
+#loader .mark{font-family:var(--serif);color:var(--cream);font-size:clamp(2rem,5vw,3.4rem);text-align:center;overflow:hidden}
+#loader .mark span{display:block;animation:rise 1s var(--ease) both}
+#loader .mark small{display:block;font-family:var(--sans);font-size:.7rem;letter-spacing:.4em;color:var(--gold);margin-top:.8rem;animation:rise 1s .2s var(--ease) both}
+#loader .bar{position:absolute;bottom:12vh;left:50%;width:160px;height:1px;background:rgba(255,255,255,.15);transform:translateX(-50%);overflow:hidden}
+#loader .bar::after{content:"";position:absolute;inset:0;background:var(--gold);animation:load 1.4s var(--ease) forwards;transform-origin:left}
+@keyframes rise{from{transform:translateY(110%);opacity:0}to{transform:none;opacity:1}}
+@keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ---------- Progress & cursor ---------- */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--terra));z-index:1001}
+.cursor{position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:2000;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .3s var(--ease),height .3s var(--ease),opacity .3s}
+.cursor-ring{position:fixed;top:0;left:0;width:40px;height:40px;border:1px solid rgba(201,164,92,.6);border-radius:50%;pointer-events:none;z-index:1999;transform:translate(-50%,-50%);transition:width .4s var(--ease),height .4s var(--ease),background .3s}
+body.hovering .cursor-ring{width:70px;height:70px;background:rgba(201,164,92,.12)}
+@media (hover:none),(pointer:coarse){.cursor,.cursor-ring{display:none}}
+
+/* ---------- Header ---------- */
+header{position:fixed;inset:0 0 auto;z-index:1000;transition:background .5s,padding .5s var(--ease),box-shadow .5s;padding:1.6rem 0}
+header.scrolled{background:rgba(20,38,28,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:.9rem 0;box-shadow:0 10px 30px -15px rgba(0,0,0,.5)}
+header.hide{transform:translateY(-100%)}
+header{transition:transform .5s var(--ease),background .5s,padding .5s var(--ease)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.logo{display:flex;align-items:center;gap:.8rem;color:var(--cream)}
+.logo svg{width:38px;height:38px}
+.logo b{font-family:var(--serif);font-weight:600;font-size:1.45rem;letter-spacing:.01em;display:block;line-height:1}
+.logo small{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.menu{display:flex;gap:2rem;list-style:none}
+.menu a{color:rgba(246,241,231,.85);font-size:.88rem;font-weight:500;position:relative;padding:.3rem 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.menu a:hover{color:#fff}.menu a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:.7rem;padding:1rem 1.7rem;border-radius:100px;font-weight:600;font-size:.9rem;letter-spacing:.02em;position:relative;overflow:hidden;isolation:isolate;transition:color .4s,transform .3s}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
+.btn:hover::before{transform:none}
+.btn svg{width:18px;height:18px;transition:transform .4s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-gold{background:var(--gold);color:var(--forest)}.btn-gold::before{background:var(--cream)}
+.btn-ghost{border:1px solid rgba(246,241,231,.45);color:var(--cream)}.btn-ghost::before{background:var(--cream)}.btn-ghost:hover{color:var(--forest)}
+.btn-dark{background:var(--forest);color:var(--cream)}.btn-dark::before{background:var(--terra)}
+.btn-terra{background:var(--terra);color:#fff}.btn-terra::before{background:var(--forest)}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(246,241,231,.35);position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:1.5px;background:var(--cream);transition:.4s var(--ease)}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:25px}
+body.menu-open .burger span:nth-child(1){top:21px;transform:rotate(45deg)}
+body.menu-open .burger span:nth-child(2){top:21px;transform:rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;background:var(--forest);z-index:999;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;clip-path:circle(0 at calc(100% - 50px) 50px);transition:clip-path .8s var(--ease)}
+body.menu-open .mobile-menu{clip-path:circle(150% at calc(100% - 50px) 50px)}
+.mobile-menu a{font-family:var(--serif);font-size:2.4rem;color:var(--cream);padding:.3rem 0;opacity:0;transform:translateY(20px);transition:.6s var(--ease)}
+body.menu-open .mobile-menu a{opacity:1;transform:none}
+.mobile-menu a:nth-child(2){transition-delay:.05s}.mobile-menu a:nth-child(3){transition-delay:.1s}.mobile-menu a:nth-child(4){transition-delay:.15s}.mobile-menu a:nth-child(5){transition-delay:.2s}.mobile-menu a:nth-child(6){transition-delay:.25s}.mobile-menu a:nth-child(7){transition-delay:.3s}
+
+/* ---------- Hero ---------- */
+.hero{height:100svh;min-height:640px;position:relative;overflow:hidden;color:var(--cream);display:flex;align-items:flex-end}
+.hero-media{position:absolute;inset:-8% 0;will-change:transform}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.05)}to{transform:scale(1.18) translate(-1.5%,-1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,38,28,.55) 0%,rgba(20,38,28,.15) 35%,rgba(20,38,28,.85) 100%)}
+.hero-inner{position:relative;z-index:2;padding-bottom:12vh;width:100%}
+.hero .eyebrow{color:var(--gold)}
+.hero h1{font-size:clamp(3rem,8.4vw,7.6rem);max-width:13ch;margin:1.2rem 0 1.6rem}
+.line{display:block;overflow:hidden}
+.line>span{display:inline-block;transform:translateY(110%);transition:transform 1.3s var(--ease)}
+.loaded .line>span{transform:none}
+.loaded .line:nth-child(2)>span{transition-delay:.12s}.loaded .line:nth-child(3)>span{transition-delay:.24s}
+.hero p{max-width:48ch;font-size:1.1rem;color:rgba(246,241,231,.85)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.4rem}
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.loaded .fade-up{opacity:1;transform:none}
+.loaded .d1{transition-delay:.5s}.loaded .d2{transition-delay:.7s}.loaded .d3{transition-delay:.9s}
+.hero-meta{position:absolute;right:4vw;bottom:12vh;z-index:2;display:flex;flex-direction:column;gap:1.2rem;text-align:right}
+.hero-meta div{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,241,231,.7)}
+.hero-meta strong{display:block;font-family:var(--serif);font-size:2.4rem;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:500}
+.scroll-hint{position:absolute;left:50%;bottom:2.4rem;z-index:2;transform:translateX(-50%);width:26px;height:42px;border:1px solid rgba(246,241,231,.5);border-radius:20px}
+.scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;border-radius:3px;background:var(--gold);transform:translateX(-50%);animation:scrolly 2s infinite}
+@keyframes scrolly{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,14px)}}
+
+/* ---------- Marquee ---------- */
+.marquee{background:var(--forest);color:var(--cream);padding:1.6rem 0;overflow:hidden;border-top:1px solid rgba(201,164,92,.25)}
+.marquee-track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.2rem);font-style:italic;padding:0 2.2rem;display:flex;align-items:center;gap:4.4rem;white-space:nowrap}
+.marquee span::after{content:"✦";font-style:normal;color:var(--gold);font-size:.9rem}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- About ---------- */
+.about{padding:clamp(6rem,12vw,10rem) 0}
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(3rem,7vw,7rem);align-items:center}
+.about-visual{position:relative;aspect-ratio:4/5}
+.about-visual .img-a{position:absolute;inset:0 18% 12% 0;border-radius:var(--radius);overflow:hidden}
+.about-visual .img-b{position:absolute;width:52%;aspect-ratio:1;right:0;bottom:0;border-radius:var(--radius);overflow:hidden;border:8px solid var(--cream);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.about-visual img{width:100%;height:115%;object-fit:cover}
+.badge{position:absolute;left:-1.5rem;bottom:20%;width:132px;height:132px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;text-align:center;z-index:2;box-shadow:0 20px 40px -15px rgba(168,79,42,.7)}
+.badge svg{position:absolute;inset:0;animation:spin 18s linear infinite}
+.badge b{font-family:var(--serif);font-size:2.4rem;line-height:1;font-weight:600}
+.badge small{display:block;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about h2{margin:1.2rem 0 1.6rem}
+.about p+p{margin-top:1rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;padding-top:2.4rem;border-top:1px solid rgba(27,27,24,.12)}
+.stat b{font-family:var(--serif);font-size:clamp(2.4rem,4vw,3.4rem);font-weight:500;color:var(--forest);line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:.4rem}
+
+/* ---------- Rooms ---------- */
+.rooms{background:var(--forest);color:var(--cream);padding:clamp(6rem,12vw,10rem) 0;overflow:hidden}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:4rem;flex-wrap:wrap}
+.rooms .lead{color:rgba(246,241,231,.65)}
+.rooms .eyebrow{color:var(--gold)}
+.rooms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.room{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4.2;transform-style:preserve-3d;transition:transform .2s ease-out;cursor:pointer}
+.room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.room:hover img{transform:scale(1.08)}
+.room::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,20,14,.92))}
+.room-info{position:absolute;inset:auto 0 0;padding:2rem;z-index:2;transform:translateZ(40px)}
+.room-num{font-size:.75rem;letter-spacing:.3em;color:var(--gold)}
+.room h3{font-size:2.2rem;margin:.4rem 0 .6rem}
+.room ul{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;max-height:0;opacity:0;overflow:hidden;transition:max-height .7s var(--ease),opacity .5s,margin .5s}
+.room:hover ul,.room:focus-within ul{max-height:120px;opacity:1;margin-top:1rem}
+.room li{font-size:.75rem;padding:.4rem .8rem;border:1px solid rgba(246,241,231,.3);border-radius:100px;background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
+.room .arrow{position:absolute;top:1.4rem;right:1.4rem;z-index:2;width:48px;height:48px;border-radius:50%;background:rgba(246,241,231,.12);backdrop-filter:blur(8px);display:grid;place-items:center;transition:background .4s,transform .6s var(--ease)}
+.room:hover .arrow{background:var(--gold);transform:rotate(-45deg)}
+.room .arrow svg{width:18px}
+
+/* ---------- Experiences ---------- */
+.exp{padding:clamp(6rem,12vw,10rem) 0}
+.exp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(27,27,24,.1);border:1px solid rgba(27,27,24,.1);border-radius:var(--radius);overflow:hidden}
+.exp-card{background:var(--cream);padding:2.4rem 2rem;position:relative;overflow:hidden;isolation:isolate;transition:color .5s}
+.exp-card::before{content:"";position:absolute;inset:0;background:var(--forest);z-index:-1;clip-path:circle(0 at 0 0);transition:clip-path .8s var(--ease)}
+.exp-card:hover::before{clip-path:circle(150% at 0 0)}
+.exp-card:hover{color:var(--cream)}
+.exp-card:hover p{color:rgba(246,241,231,.7)}
+.exp-icon{width:56px;height:56px;border-radius:16px;background:var(--sand);display:grid;place-items:center;margin-bottom:1.6rem;transition:background .5s,transform .6s var(--ease)}
+.exp-card:hover .exp-icon{background:var(--gold);transform:rotate(-8deg) scale(1.05)}
+.exp-icon svg{width:28px;height:28px;stroke:var(--forest);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.exp-card h3{font-size:1.65rem;margin-bottom:.5rem}
+.exp-card p{font-size:.9rem;color:var(--muted);transition:color .5s}
+
+/* ---------- Parallax quote ---------- */
+.quote-band{height:80vh;min-height:520px;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--cream)}
+.quote-band .bg{position:absolute;inset:-20% 0;will-change:transform}
+.quote-band .bg img{width:100%;height:100%;object-fit:cover}
+.quote-band::after{content:"";position:absolute;inset:0;background:rgba(20,38,28,.55)}
+.quote-band blockquote{position:relative;z-index:2;font-family:var(--serif);font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.15;max-width:22ch;font-style:italic}
+.quote-band cite{display:block;font-family:var(--sans);font-style:normal;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:2rem}
+
+/* ---------- Packages ---------- */
+.packages{padding:clamp(6rem,12vw,10rem) 0;background:var(--sand)}
+.pk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;align-items:stretch}
+.pk{background:var(--cream);border-radius:var(--radius);padding:2.6rem 2.2rem;display:flex;flex-direction:column;position:relative;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.pk:hover{transform:translateY(-10px);box-shadow:0 40px 70px -40px rgba(20,38,28,.5)}
+.pk.featured{background:var(--forest);color:var(--cream)}
+.pk.featured .pk-desc,.pk.featured li{color:rgba(246,241,231,.75)}
+.pk-tag{position:absolute;top:-14px;left:2.2rem;background:var(--terra);color:#fff;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding:.45rem 1rem;border-radius:100px;font-weight:600}
+.pk-kind{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--terra);font-weight:600}
+.pk.featured .pk-kind{color:var(--gold)}
+.pk h3{font-size:2rem;margin:.6rem 0 .4rem}
+.pk-desc{font-size:.9rem;color:var(--muted)}
+.price{margin:1.8rem 0;display:flex;align-items:baseline;gap:.4rem}
+.price small{font-size:.9rem}
+.price b{font-family:var(--serif);font-size:3.6rem;font-weight:500;line-height:1}
+.price span{font-size:.85rem;opacity:.7}
+.pk ul{list-style:none;display:grid;gap:.7rem;margin-bottom:2.2rem;flex:1}
+.pk li{display:flex;gap:.7rem;font-size:.9rem;color:var(--muted);align-items:flex-start}
+.pk li svg{flex:none;width:18px;height:18px;margin-top:3px;stroke:var(--terra)}
+.pk.featured li svg{stroke:var(--gold)}
+.pk .btn{justify-content:center}
+.kids{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.kids span{font-size:.75rem;background:var(--sand);padding:.4rem .75rem;border-radius:100px}
+.pk-note{text-align:center;font-size:.82rem;color:var(--muted);margin-top:2.4rem}
+
+/* ---------- Gallery ---------- */
+.gallery{padding:clamp(6rem,12vw,10rem) 0}
+.g-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:1rem}
+.g-item{border-radius:18px;overflow:hidden;position:relative;cursor:zoom-in}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s}
+.g-item:hover img{transform:scale(1.07)}
+.g-item::after{content:attr(data-label);position:absolute;left:1rem;bottom:1rem;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:#fff;background:rgba(20,38,28,.6);backdrop-filter:blur(8px);padding:.45rem .9rem;border-radius:100px;opacity:0;transform:translateY(10px);transition:.5s var(--ease)}
+.g-item:hover::after{opacity:1;transform:none}
+.g-item.tall{grid-row:span 2}.g-item.wide{grid-column:span 2}
+.lightbox{position:fixed;inset:0;background:rgba(10,18,13,.94);z-index:3000;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .5s}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lightbox img{max-width:88vw;max-height:84vh;border-radius:14px;transform:scale(.92);transition:transform .6s var(--ease)}
+.lightbox.open img{transform:none}
+.lb-btn{position:absolute;width:54px;height:54px;border-radius:50%;border:1px solid rgba(246,241,231,.3);color:var(--cream);display:grid;place-items:center;transition:background .3s}
+.lb-btn:hover{background:rgba(246,241,231,.12)}
+.lb-close{top:2rem;right:2rem}.lb-prev{left:2rem;top:50%;transform:translateY(-50%)}.lb-next{right:2rem;top:50%;transform:translateY(-50%)}
+.lb-btn svg{width:20px}
+
+/* ---------- Reviews ---------- */
+.reviews{background:var(--forest);color:var(--cream);padding:clamp(6rem,12vw,10rem) 0;overflow:hidden}
+.reviews .eyebrow{color:var(--gold)}
+.rv-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:5rem;align-items:center}
+.score{display:flex;align-items:center;gap:1rem;margin-top:2rem}
+.stars{color:var(--gold);letter-spacing:.2em;font-size:1.1rem}
+.rv-slider{position:relative;min-height:330px}
+.rv{position:absolute;inset:0;opacity:0;transform:translateX(40px);transition:opacity .8s var(--ease),transform .8s var(--ease);pointer-events:none}
+.rv.active{opacity:1;transform:none;pointer-events:auto}
+.rv .q{font-family:var(--serif);font-size:7rem;line-height:.5;color:var(--terra);height:3rem}
+.rv p{font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.35;font-style:italic}
+.rv footer{margin-top:2rem;display:flex;align-items:center;gap:1rem}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--forest);display:grid;place-items:center;font-weight:700}
+.rv footer small{display:block;font-size:.78rem;color:rgba(246,241,231,.55)}
+.rv-nav{display:flex;gap:.8rem;margin-top:2.5rem;align-items:center}
+.dot{width:10px;height:10px;border-radius:10px;background:rgba(246,241,231,.25);transition:width .5s var(--ease),background .5s}
+.dot.active{width:34px;background:var(--gold)}
+
+/* ---------- Location ---------- */
+.location{padding:clamp(6rem,12vw,10rem) 0}
+.loc-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;align-items:stretch}
+.contact-list{list-style:none;display:grid;gap:1.4rem;margin:2.4rem 0}
+.contact-list li{display:flex;gap:1rem;align-items:flex-start}
+.contact-list .ic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--sand);display:grid;place-items:center}
+.contact-list .ic svg{width:20px;height:20px;stroke:var(--terra);fill:none;stroke-width:1.6}
+.contact-list b{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.contact-list a:hover{color:var(--terra)}
+.map{border-radius:var(--radius);overflow:hidden;min-height:440px;box-shadow:0 40px 80px -50px rgba(20,38,28,.6)}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(.25) contrast(1.05)}
+
+/* ---------- CTA ---------- */
+.cta{position:relative;overflow:hidden;color:var(--cream);padding:clamp(7rem,14vw,11rem) 0;text-align:center}
+.cta .bg{position:absolute;inset:-15% 0}
+.cta .bg img{width:100%;height:100%;object-fit:cover}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,38,28,.7),rgba(20,38,28,.88))}
+.cta .container{position:relative;z-index:2}
+.cta h2{font-size:clamp(2.8rem,7vw,6rem);max-width:16ch;margin:1.4rem auto 2.6rem}
+.cta .eyebrow{color:var(--gold)}
+.cta .eyebrow::after{content:"";width:34px;height:1px;background:currentColor}
+.cta-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+
+/* ---------- Footer ---------- */
+footer.site{background:#0e1a13;color:rgba(246,241,231,.65);padding:5rem 0 2rem;font-size:.9rem}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(246,241,231,.1)}
+footer.site h4{color:var(--cream);font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;margin-bottom:1.2rem;font-weight:600}
+footer.site ul{list-style:none;display:grid;gap:.6rem}
+footer.site a:hover{color:var(--gold)}
+.f-social{display:flex;gap:.7rem;margin-top:1.6rem}
+.f-social a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(246,241,231,.2);display:grid;place-items:center;transition:.4s var(--ease)}
+.f-social a:hover{background:var(--gold);border-color:var(--gold);color:var(--forest);transform:translateY(-3px)}
+.f-social svg{width:18px;height:18px}
+.f-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:2rem;font-size:.8rem}
+.big-name{font-family:var(--serif);font-size:clamp(3rem,12vw,11rem);line-height:.9;color:rgba(246,241,231,.06);text-align:center;margin-top:3rem;white-space:nowrap;user-select:none}
+
+/* ---------- Floating social ---------- */
+.float-social{position:fixed;left:1.4rem;top:50%;transform:translateY(-50%);z-index:900;display:flex;flex-direction:column;gap:.7rem;opacity:0;transition:opacity .8s 1.6s}
+.loaded .float-social{opacity:1}
+.float-social a{width:46px;height:46px;border-radius:50%;background:rgba(20,38,28,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(201,164,92,.35);color:var(--cream);display:grid;place-items:center;position:relative;transition:transform .5s var(--ease),background .4s}
+.float-social a:hover{transform:translateX(6px) scale(1.08);background:var(--gold);color:var(--forest)}
+.float-social svg{width:19px;height:19px}
+.float-social a span{position:absolute;left:calc(100% + 12px);white-space:nowrap;background:var(--forest);color:var(--cream);font-size:.75rem;padding:.4rem .8rem;border-radius:8px;opacity:0;transform:translateX(-8px);pointer-events:none;transition:.4s var(--ease)}
+.float-social a:hover span{opacity:1;transform:none}
+.float-social::before{content:"";width:1px;height:50px;background:linear-gradient(transparent,var(--gold));margin:0 auto .3rem}
+.float-social::after{content:"";width:1px;height:50px;background:linear-gradient(var(--gold),transparent);margin:.3rem auto 0}
+
+.wa-float{position:fixed;right:1.6rem;bottom:1.6rem;z-index:900;display:flex;align-items:center;gap:.8rem}
+.wa-float .wa-btn{width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.6);position:relative;transition:transform .4s var(--ease)}
+.wa-float .wa-btn:hover{transform:scale(1.08) rotate(-6deg)}
+.wa-float .wa-btn::before,.wa-float .wa-btn::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ping 2.4s infinite}
+.wa-float .wa-btn::after{animation-delay:1.2s}
+@keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+.wa-float svg{width:30px;height:30px}
+.wa-bubble{background:#fff;color:var(--ink);font-size:.82rem;padding:.7rem 1rem;border-radius:14px 14px 4px 14px;box-shadow:0 10px 30px -10px rgba(0,0,0,.3);opacity:0;transform:translateX(10px);transition:.6s var(--ease);pointer-events:none}
+.wa-bubble.show{opacity:1;transform:none}
+.to-top{position:fixed;right:2.2rem;bottom:6.6rem;z-index:900;width:48px;height:48px;border-radius:50%;background:var(--cream);color:var(--forest);display:grid;place-items:center;box-shadow:0 10px 25px -10px rgba(0,0,0,.35);opacity:0;transform:translateY(20px);pointer-events:none;transition:.5s var(--ease)}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top svg{width:18px;position:absolute}
+.to-top .ring{position:absolute;inset:0;transform:rotate(-90deg)}
+.to-top .ring circle{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:145;stroke-dashoffset:145}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(50px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal-img{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease)}
+.reveal-img.in{clip-path:inset(0 0 0 0)}
+.stagger>*{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.stagger.in>*{opacity:1;transform:none}
+.stagger.in>*:nth-child(2){transition-delay:.08s}.stagger.in>*:nth-child(3){transition-delay:.16s}.stagger.in>*:nth-child(4){transition-delay:.24s}
+.stagger.in>*:nth-child(5){transition-delay:.32s}.stagger.in>*:nth-child(6){transition-delay:.4s}.stagger.in>*:nth-child(7){transition-delay:.48s}.stagger.in>*:nth-child(8){transition-delay:.56s}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  .menu,.nav>.btn{display:none}.burger{display:block}
+  .exp-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-meta{display:none}
+}
+@media (max-width:900px){
+  .about-grid,.rv-wrap,.loc-grid{grid-template-columns:1fr}
+  .rooms-grid,.pk-grid{grid-template-columns:1fr}
+  .room{aspect-ratio:4/4.4}
+  .room ul{max-height:120px;opacity:1;margin-top:1rem}
+  .g-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .pk.featured{order:-1}
+  .rv-wrap{gap:2rem}
+}
+@media (max-width:1200px){
+  .float-social{left:auto;right:1.6rem;top:auto;bottom:6.4rem;transform:none;flex-direction:column}
+  .float-social::before,.float-social::after{display:none}
+  .float-social a{width:42px;height:42px}
+  .float-social a:hover{transform:scale(1.08)}
+  .float-social a span{display:none}
+  .to-top{display:none}
+}
+@media (max-width:640px){
+  .stats{grid-template-columns:1fr 1fr 1fr;gap:1rem}
+  .exp-grid{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+  .badge{left:.5rem;width:110px;height:110px}
+  .lb-prev{left:.5rem}.lb-next{right:.5rem}
+  .rv-slider{min-height:420px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.stagger>*,.fade-up{opacity:1;transform:none}.reveal-img{clip-path:none}.line>span{transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-ig" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12c0-3.2-1.2-6.1-3.5-8.5z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+    <symbol id="i-threads" viewBox="0 0 24 24"><path fill="currentColor" d="M17.7 11.1c-.1 0-.2-.1-.3-.1-.2-3-1.8-4.8-4.6-4.8h-.1c-1.7 0-3 .7-3.9 2l1.6 1.1c.7-1 1.7-1.2 2.3-1.2 1 0 1.7.3 2.2.9.3.4.5 1 .6 1.7-.8-.1-1.7-.2-2.6-.1-2.6.1-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.8.7 1.4-.1 2.5-.6 3.2-1.6.6-.7.9-1.7 1-2.9.7.4 1.2 1 1.5 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.8 1.8-5.2 1.8-2.6 0-4.6-.9-5.9-2.5-1.2-1.6-1.9-3.8-1.9-6.6s.6-5 1.9-6.6C6.1 3.6 8.1 2.8 10.7 2.8c2.7 0 4.7.8 6 2.5.7.8 1.2 1.8 1.5 3l1.9-.5c-.4-1.5-1-2.7-1.9-3.8C16.5 1.9 13.9.9 10.7.9 7.5.9 5 1.9 3.4 4 1.9 5.9 1.2 8.5 1.2 11.8s.7 5.9 2.2 7.8c1.6 2.1 4.1 3.1 7.3 3.1 2.9 0 4.9-.8 6.6-2.4 2.2-2.2 2.1-4.9 1.4-6.6-.5-1.1-1.5-2.1-2.9-2.6zm-4.8 4.5c-1.1.1-2.3-.4-2.3-1.5 0-.8.6-1.7 2.4-1.8h.6c.7 0 1.3.1 1.9.2-.2 2.6-1.5 3-2.6 3.1z"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M2 18V6M2 14h20v4M22 14v-2a3 3 0 0 0-3-3h-8v5M6.5 11.5a1.5 1.5 0 1 0 0-.01"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 5h18v14H3zM3 6l9 7 9-7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12.5l5 5L20 6.5"/></symbol>
+  </defs>
+</svg>
+
+<div id="loader">
+  <div class="mark"><span>Vale Real</span><small>Hotel Fazenda · Serra Gaúcha</small></div>
+  <div class="bar"></div>
+</div>
+<div id="progress"></div>
+<div class="cursor"></div><div class="cursor-ring"></div>
+
+<!-- Header -->
+<header id="header">
+  <div class="container nav">
+    <a href="#top" class="logo" aria-label="Hotel Fazenda Vale Real — início">
+      <svg viewBox="0 0 40 40" fill="none" stroke="#c9a45c" stroke-width="1.4"><circle cx="20" cy="20" r="19"/><path d="M8 27l7-9 4 5 5-8 8 12M8 27h24"/><circle cx="27" cy="12" r="2.2"/></svg>
+      <div><b>Vale Real</b><small>Hotel Fazenda</small></div>
+    </a>
+    <ul class="menu">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#quartos">Acomodações</a></li>
+      <li><a href="#experiencias">Experiências</a></li>
+      <li><a href="#pacotes">Pacotes & Day Use</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a href="https://bit.ly/hotelfazendavalereal" target="_blank" rel="noopener" class="btn btn-gold magnetic">Reservar <svg><use href="#i-arrow"/></svg></a>
+    <button class="burger" aria-label="Abrir menu"><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu" aria-label="Menu móvel">
+  <a href="#sobre">Sobre</a>
+  <a href="#quartos">Acomodações</a>
+  <a href="#experiencias">Experiências</a>
+  <a href="#pacotes">Pacotes & Day Use</a>
+  <a href="#galeria">Galeria</a>
+  <a href="#contato">Contato</a>
+  <a href="https://bit.ly/hotelfazendavalereal" target="_blank" rel="noopener" style="color:var(--gold)">Reservar →</a>
+</nav>
+
+<!-- Floating social -->
+<div class="float-social" aria-label="Redes sociais">
+  <a href="https://www.instagram.com/hotelfazendavalereal/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg><span>@hotelfazendavalereal</span></a>
+  <a href="https://www.threads.net/@hotelfazendavalereal" target="_blank" rel="noopener" aria-label="Threads"><svg><use href="#i-threads"/></svg><span>Threads</span></a>
+  <a href="https://linktr.ee/hotelvalereal" target="_blank" rel="noopener" aria-label="Linktree"><svg><use href="#i-link"/></svg><span>Todos os links</span></a>
+  <a href="https://bit.ly/hotelfazendavalereal" target="_blank" rel="noopener" aria-label="Reservar no Booking"><svg><use href="#i-bed"/></svg><span>Reservar no Booking</span></a>
+  <a href="mailto:reservas@hotelfazendavalereal.com" aria-label="E-mail"><svg><use href="#i-mail"/></svg><span>reservas@hotelfazendavalereal.com</span></a>
+</div>
+<div class="wa-float">
+  <div class="wa-bubble" id="waBubble">Olá! 👋 Quer saber datas e valores?</div>
+  <a class="wa-btn" href="https://wa.me/5551981507256?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20hospedagem%20no%20Hotel%20Fazenda%20Vale%20Real." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+</div>
+<a href="#top" class="to-top" aria-label="Voltar ao topo">
+  <svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</a>
+
+<main id="top">
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-media" data-parallax="0.25"><img src="https://hotelfazendavalereal.com/hotelfazendavalereal1.jpg" alt="Fachada do Hotel Fazenda Vale Real entre árvores"></div>
+  <div class="container hero-inner">
+    <span class="eyebrow fade-up">Caxias do Sul · Serra Gaúcha</span>
+    <h1>
+      <span class="line"><span>O primeiro</span></span>
+      <span class="line"><span>hotel fazenda</span></span>
+      <span class="line"><span>do <em>Rio Grande</em></span></span>
+    </h1>
+    <p class="fade-up d1">Mais de 30 anos de história às margens do Rio Caí. Natureza de verdade, passeios a cavalo, banho de rio e aquela comida caseira que faz a gente querer voltar.</p>
+    <div class="hero-cta fade-up d2">
+      <a href="https://bit.ly/hotelfazendavalereal" target="_blank" rel="noopener" class="btn btn-gold magnetic">Reservar agora <svg><use href="#i-arrow"/></svg></a>
+      <a href="#pacotes" class="btn btn-ghost magnetic">Ver pacotes</a>
+    </div>
+  </div>
+  <div class="hero-meta fade-up d3">
+    <div><strong>30+</strong>anos de história</div>
+    <div><strong>Rio Caí</strong>à beira do rio</div>
+  </div>
+  <a href="#sobre" class="scroll-hint" aria-label="Rolar para baixo"></a>
+</section>
+
+<!-- Marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Passeio a cavalo</span><span>Banho de rio</span><span>Pesca</span><span>Trilhas</span><span>Piscina</span><span>Passeio de barco</span><span>Café colonial</span><span>Buffet caseiro</span><span>Pomar</span>
+    <span>Passeio a cavalo</span><span>Banho de rio</span><span>Pesca</span><span>Trilhas</span><span>Piscina</span><span>Passeio de barco</span><span>Café colonial</span><span>Buffet caseiro</span><span>Pomar</span>
+  </div>
+</div>
+
+<!-- About -->
+<section class="about" id="sobre">
+  <div class="container about-grid">
+    <div class="about-visual reveal">
+      <div class="img-a reveal-img"><img data-parallax-inner="0.08" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/83/bb/93/hotel-fazenda-vale-real.jpg?w=1200&h=-1&s=1" alt="Prédio de tijolos do hotel com varandas"></div>
+      <div class="img-b reveal-img"><img data-parallax-inner="-0.06" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/17/9a/cd/0b/hotel-fazenda-vale-real.jpg?w=1100&h=-1&s=1" alt="Rio Caí ao lado do hotel"></div>
+      <div class="badge">
+        <svg viewBox="0 0 132 132"><defs><path id="circ" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text fill="rgba(255,255,255,.85)" font-size="9.5" letter-spacing="3.2" font-family="Manrope"><textPath href="#circ">PIONEIRO NO RS · DESDE SEMPRE NATUREZA · </textPath></text></svg>
+        <div><b>1º</b><small>Hotel fazenda<br>do RS</small></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Nossa história</span>
+      <h2>Mais do que um hotel, um <em>refúgio</em> com história</h2>
+      <p class="lead">Somos o primeiro hotel fazenda do Rio Grande do Sul. Há mais de três décadas recebemos famílias, casais e amigos num lugar simples, acolhedor e cercado de natureza, às margens do Rio Caí.</p>
+      <p class="lead">Aqui você chega no sábado às 8h30 com café da manhã e só vai embora domingo às 17h. Porque descansar não deveria ser uma corrida contra o relógio — deveria ser uma oportunidade de desacelerar, desconectar e renovar as energias.</p>
+      <div class="stats">
+        <div class="stat"><b><span class="count" data-to="30">0</span>+</b><span>anos de história</span></div>
+        <div class="stat"><b><span class="count" data-to="2">0</span></b><span>cafés da manhã no fim de semana</span></div>
+        <div class="stat"><b><span class="count" data-to="33">0</span>h</b><span>de lazer no pacote completo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Rooms -->
+<section class="rooms" id="quartos">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><span class="eyebrow">Acomodações</span><h2 style="margin-top:1rem">Quartos para <em>descansar</em> de verdade</h2></div>
+      <p class="lead">Três opções aconchegantes, todas a poucos passos do rio, da piscina e das trilhas.</p>
+    </div>
+    <div class="rooms-grid stagger">
+      <article class="room tilt" tabindex="0">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/12/97/cb/hotel-fazenda-vale-real.jpg?w=800&h=-1&s=1" alt="Quarto com banheira de hidromassagem">
+        <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+        <div class="room-info">
+          <span class="room-num">01 — PREMIUM</span>
+          <h3>Quarto c/ Hidro</h3>
+          <ul><li>Hidromassagem</li><li>Café da manhã</li><li>Ideal para casais</li></ul>
+        </div>
+      </article>
+      <article class="room tilt" tabindex="0">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/ad/06/4e/photo1jpg.jpg?w=1100&h=-1&s=1" alt="Quarto com ar-condicionado e vista para o verde">
+        <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+        <div class="room-info">
+          <span class="room-num">02 — CONFORTO</span>
+          <h3>Quarto c/ Ar</h3>
+          <ul><li>Ar-condicionado</li><li>Vista para a natureza</li><li>Café da manhã</li></ul>
+        </div>
+      </article>
+      <article class="room tilt" tabindex="0">
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/83/bb/93/hotel-fazenda-vale-real.jpg?w=1200&h=-1&s=1" alt="Prédio dos quartos comuns">
+        <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+        <div class="room-info">
+          <span class="room-num">03 — CLÁSSICO</span>
+          <h3>Quarto Comum</h3>
+          <ul><li>Simples e aconchegante</li><li>Ótimo custo-benefício</li><li>Famílias</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Experiences -->
+<section class="exp" id="experiencias">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><span class="eyebrow">Experiências</span><h2 style="margin-top:1rem">Um fim de semana <em>inteiro</em> de natureza</h2></div>
+      <p class="lead">Lazer incluso para toda a família — do primeiro café da manhã até o último mergulho no rio.</p>
+    </div>
+    <div class="exp-grid stagger">
+      <div class="exp-card"><div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M5 20v-5l2-4 4-1 3-5 2 1-1 3 3 2 2 4-2 1-2-2-3 1v5M8 20v-4M5 11l-2 1"/></svg></div><h3>Passeio a cavalo</h3><p>Cavalgadas tranquilas pelas trilhas da fazenda, incluídas no pacote.</p></div>
+      <div class="exp-card"><div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M12 3v8M8 7l4-4 4 4"/></svg></div><h3>Banho de rio</h3><p>Águas do Rio Caí ao lado do hotel para refrescar os dias de calor.</p></div>
+      <div class="exp-card"><div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M3 12c3-4 8-5 12-2l4-3v10l-4-3c-4 3-9 2-12-2zM8 11.5h.01"/></svg></div><h3>Pesca</h3><p>Pesque dentro do rio ou nas margens, num cenário de serra.</p></div>
+      <div class="exp-card"><div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M2 18l4-2 4 2 4-2 4 2 4-2M5 16V9l7-5 7 5v7M10 16v-4h4v4"/></svg></div><h3>Passeio de barco</h3><p>Navegue pelo rio e veja a fazenda de um ângulo diferente.</p></div>
+      <div class="exp-card"><div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M12 22V12M12 12C12 7 8 4 4 4c0 5 3 8 8 8zM12 12c0-5 4-8 8-8 0 5-3 8-8 8zM12 17c-2-1-4-1-6 0"/></svg></div><h3>Trilhas</h3><p>Caminhos entre a mata nativa, ideais para desconectar.</p></div>
+      <div class="exp-card"><div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M7 14V5a2 2 0 0 1 4 0M13 14V5a2 2 0 0 1 4 0M7 8h6M7 11h6"/></svg></div><h3>Piscina</h3><p>Piscina ao ar livre com espreguiçadeiras e muito verde ao redor.</p></div>
+      <div class="exp-card"><div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-1 1-1.5 1-2.5M12 7c0-1 1-1.5 1-2.5M16 7c0-1 1-1.5 1-2.5"/></svg></div><h3>Comida caseira</h3><p>Café colonial e almoço saboroso com vários pratos quentes e sobremesas.</p></div>
+      <div class="exp-card"><div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6M4 13h16"/></svg></div><h3>Lazer infantil</h3><p>Playground, quadra de esportes, pomar e espaço ao ar livre para as crianças.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Quote parallax -->
+<section class="quote-band">
+  <div class="bg" data-parallax="0.3"><img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/13/32/6f/4a/hotel-fazenda-vale-real.jpg?w=1200&h=-1&s=1" alt="" loading="lazy"></div>
+  <blockquote class="reveal">“Descansar não deveria ser uma corrida contra o relógio.”<cite>Hotel Fazenda Vale Real</cite></blockquote>
+</section>
+
+<!-- Packages -->
+<section class="packages" id="pacotes">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><span class="eyebrow">Pacotes & Day Use</span><h2 style="margin-top:1rem">Escolha o seu <em>jeito</em> de aproveitar</h2></div>
+      <p class="lead">Abertos aos finais de semana com hospedagem e passe o dia. Tudo com lazer incluso.</p>
+    </div>
+    <div class="pk-grid stagger">
+      <div class="pk">
+        <span class="pk-kind">Meio fim de semana</span>
+        <h3>Sábado & Domingo</h3>
+        <p class="pk-desc">Sábado das 12h até domingo às 17h.</p>
+        <div class="price"><small>R$</small><b>500</b><span>/ casal</span></div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Café da manhã de domingo</li>
+          <li><svg><use href="#i-check"/></svg>Área de lazer completa</li>
+          <li><svg><use href="#i-check"/></svg>Passeio a cavalo incluso</li>
+        </ul>
+        <a href="https://wa.me/5551981507256?text=Ol%C3%A1!%20Tenho%20interesse%20no%20pacote%20S%C3%A1bado%2012h%20at%C3%A9%20Domingo%2017h." target="_blank" rel="noopener" class="btn btn-dark">Consultar datas <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="pk featured">
+        <span class="pk-tag">Mais pedido</span>
+        <span class="pk-kind">Fim de semana completo</span>
+        <h3>Sábado inteiro + Domingo</h3>
+        <p class="pk-desc">Chegue sábado às 8h30 e saia domingo às 17h.</p>
+        <div class="price"><small>R$</small><b>600</b><span>/ casal</span></div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Dois cafés da manhã (sábado e domingo)</li>
+          <li><svg><use href="#i-check"/></svg>Passeio a cavalo, trilhas e pesca</li>
+          <li><svg><use href="#i-check"/></svg>Banho de rio e piscina</li>
+          <li><svg><use href="#i-check"/></svg>Área de lazer completa</li>
+        </ul>
+        <a href="https://wa.me/5551981507256?text=Ol%C3%A1!%20Tenho%20interesse%20no%20pacote%20de%20fim%20de%20semana%20completo%20(s%C3%A1bado%208h30%20at%C3%A9%20domingo%2017h)." target="_blank" rel="noopener" class="btn btn-gold">Reservar pelo WhatsApp <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="pk">
+        <span class="pk-kind">Passe o dia · Domingo</span>
+        <h3>Day Use</h3>
+        <p class="pk-desc">Não precisa reservar — é só chegar, das 9h às 17h.</p>
+        <div class="price"><small>R$</small><b>100</b><span>/ adulto</span></div>
+        <div class="kids"><span>5 a 9 anos · R$ 65</span><span>3 a 4 anos · R$ 55</span><span>Pet · R$ 50</span></div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Almoço incluso</li>
+          <li><svg><use href="#i-check"/></svg>Lazer completo o dia todo</li>
+        </ul>
+        <a href="https://wa.me/5551981507256?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20o%20Day%20Use%20de%20domingo." target="_blank" rel="noopener" class="btn btn-terra">Tirar dúvidas <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <p class="pk-note reveal">Valores divulgados no Instagram oficial, sujeitos a alteração. Para feriados e datas especiais, consulte pelo WhatsApp.</p>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery" id="galeria">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><span class="eyebrow">Galeria</span><h2 style="margin-top:1rem">Momentos na <em>fazenda</em></h2></div>
+      <a href="https://www.instagram.com/hotelfazendavalereal/" target="_blank" rel="noopener" class="btn btn-dark magnetic"><svg style="width:18px;height:18px"><use href="#i-ig"/></svg> Mais no Instagram</a>
+    </div>
+    <div class="g-grid stagger">
+      <div class="g-item tall" data-label="Piscina"><img loading="lazy" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/65/8d/99/piscina.jpg?w=1200&h=-1&s=1" alt="Piscina com espreguiçadeiras"></div>
+      <div class="g-item wide" data-label="Rio Caí"><img loading="lazy" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/17/9a/cd/0b/hotel-fazenda-vale-real.jpg?w=1100&h=-1&s=1" alt="Rio Caí"></div>
+      <div class="g-item" data-label="Lazer"><img loading="lazy" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/41/4d/0f/hotel-fazenda-vale-real.jpg?w=1200&h=-1&s=1" alt="Área de lazer com playground"></div>
+      <div class="g-item tall" data-label="Playground"><img loading="lazy" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/65/8d/ea/playground.jpg?w=1200&h=-1&s=1" alt="Playground infantil"></div>
+      <div class="g-item" data-label="Café colonial"><img loading="lazy" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/12/98/21/hotel-fazenda-vale-real.jpg?w=1200&h=-1&s=1" alt="Mesa de café colonial"></div>
+      <div class="g-item wide" data-label="Pomar"><img loading="lazy" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/13/32/6f/4a/hotel-fazenda-vale-real.jpg?w=1200&h=-1&s=1" alt="Pomar e montanhas"></div>
+      <div class="g-item" data-label="Buffet"><img loading="lazy" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/12/98/49/hotel-fazenda-vale-real.jpg?w=1200&h=-1&s=1" alt="Buffet do café da manhã"></div>
+      <div class="g-item" data-label="O hotel"><img loading="lazy" src="https://hotelfazendavalereal.com/hotelfazendavalereal1.jpg" alt="Fachada do hotel"></div>
+    </div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="lb-btn lb-close" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-btn lb-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <img alt="">
+  <button class="lb-btn lb-next" aria-label="Próxima"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+
+<!-- Reviews -->
+<section class="reviews" id="avaliacoes">
+  <div class="container rv-wrap">
+    <div class="reveal">
+      <span class="eyebrow">Avaliações</span>
+      <h2 style="margin-top:1rem">O que dizem nossos <em>hóspedes</em></h2>
+      <div class="score"><span class="stars">★★★★★</span><span style="font-size:.85rem;opacity:.7">Avaliações reais no Booking.com</span></div>
+    </div>
+    <div class="reveal">
+      <div class="rv-slider">
+        <article class="rv active">
+          <div class="q">“</div>
+          <p>Lugar simples, aconchegante, com ar de natureza — ótimo para descansar da correria da cidade, pescar e andar a cavalo. Café da manhã delicioso e buffet muito delicioso também.</p>
+          <footer><div class="avatar">W</div><div>Wangles M.<small>Hóspede · Booking.com</small></div></footer>
+        </article>
+        <article class="rv">
+          <div class="q">“</div>
+          <p>Passamos um dia maravilhoso no hotel fazenda: passeio de cavalo, de barco e relaxamos na piscina. Lugar agradável e acolhedor em meio à natureza. Um ótimo passeio para fazer em família.</p>
+          <footer><div class="avatar">T</div><div>Tânia<small>Hóspede · Booking.com</small></div></footer>
+        </article>
+        <article class="rv">
+          <div class="q">“</div>
+          <p>Local de fácil acesso, com boa infraestrutura: piscina, quadra, pomar, ao lado do Rio Caí — dá para pescar e andar de barco. O almoço é bem caseiro, saboroso, com vários pratos quentes e sobremesa.</p>
+          <footer><div class="avatar">A</div><div>Adriano Camargo<small>Hóspede · Booking.com</small></div></footer>
+        </article>
+      </div>
+      <div class="rv-nav"><button class="dot active" aria-label="Avaliação 1"></button><button class="dot" aria-label="Avaliação 2"></button><button class="dot" aria-label="Avaliação 3"></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- Location -->
+<section class="location" id="contato">
+  <div class="container loc-grid">
+    <div class="reveal">
+      <span class="eyebrow">Como chegar</span>
+      <h2 style="margin-top:1rem">Pertinho de <em>Caxias</em>, longe da correria</h2>
+      <ul class="contact-list">
+        <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Endereço</b>RS-452, KM 26 — Vila Cristina<br>Caxias do Sul · RS</div></li>
+        <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><div><b>WhatsApp / Telefone</b><a href="https://wa.me/5551981507256" target="_blank" rel="noopener">(51) 98150-7256</a></div></li>
+        <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></div><div><b>E-mail</b><a href="mailto:reservas@hotelfazendavalereal.com">reservas@hotelfazendavalereal.com</a></div></li>
+        <li><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>Funcionamento</b>Finais de semana · Hospedagem e Day Use<br>Day Use aos domingos, das 9h às 17h</div></li>
+      </ul>
+      <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Fazenda+Vale+Real+Caxias+do+Sul" target="_blank" rel="noopener" class="btn btn-dark magnetic">Abrir no Google Maps <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="map reveal">
+      <iframe loading="lazy" title="Mapa do Hotel Fazenda Vale Real" src="https://www.google.com/maps?q=Hotel+Fazenda+Vale+Real,+RS-452+Vila+Cristina,+Caxias+do+Sul&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="bg" data-parallax="0.25"><img loading="lazy" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/41/4d/0f/hotel-fazenda-vale-real.jpg?w=1200&h=-1&s=1" alt=""></div>
+  <div class="container reveal">
+    <span class="eyebrow">Seu próximo fim de semana</span>
+    <h2>Fuja da correria. Venha para o <em>Vale Real</em>.</h2>
+    <div class="cta-btns">
+      <a href="https://bit.ly/hotelfazendavalereal" target="_blank" rel="noopener" class="btn btn-gold magnetic">Reservar no Booking <svg><use href="#i-arrow"/></svg></a>
+      <a href="https://wa.me/5551981507256" target="_blank" rel="noopener" class="btn btn-ghost magnetic"><svg><use href="#i-wa"/></svg> Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <a href="#top" class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="#c9a45c" stroke-width="1.4" style="width:38px;height:38px"><circle cx="20" cy="20" r="19"/><path d="M8 27l7-9 4 5 5-8 8 12M8 27h24"/><circle cx="27" cy="12" r="2.2"/></svg><div><b>Vale Real</b><small>Hotel Fazenda</small></div></a>
+        <p style="margin-top:1.2rem;max-width:34ch">O primeiro hotel fazenda do RS. Natureza, história e comida caseira às margens do Rio Caí.</p>
+        <div class="f-social">
+          <a href="https://www.instagram.com/hotelfazendavalereal/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+          <a href="https://wa.me/5551981507256" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+          <a href="https://www.threads.net/@hotelfazendavalereal" target="_blank" rel="noopener" aria-label="Threads"><svg><use href="#i-threads"/></svg></a>
+          <a href="https://linktr.ee/hotelvalereal" target="_blank" rel="noopener" aria-label="Linktree"><svg><use href="#i-link"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Navegue</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#quartos">Acomodações</a></li><li><a href="#experiencias">Experiências</a></li><li><a href="#galeria">Galeria</a></li></ul></div>
+      <div><h4>Reservas</h4><ul><li><a href="#pacotes">Pacotes</a></li><li><a href="#pacotes">Day Use</a></li><li><a href="https://bit.ly/hotelfazendavalereal" target="_blank" rel="noopener">Booking.com</a></li><li><a href="https://hotelfazendavalereal.com/politicas.php" target="_blank" rel="noopener">Políticas de privacidade</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li>RS-452, KM 26<br>Vila Cristina, Caxias do Sul</li><li><a href="https://wa.me/5551981507256">(51) 98150-7256</a></li><li><a href="mailto:reservas@hotelfazendavalereal.com">reservas@hotelfazendavalereal.com</a></li></ul></div>
+    </div>
+    <div class="f-bottom"><span>© <span id="year"></span> Hotel Fazenda Vale Real. Todos os direitos reservados.</span><span>Feito com natureza na Serra Gaúcha</span></div>
+    <div class="big-name">Vale Real</div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#year').textContent = new Date().getFullYear();
+
+  // Preloader
+  const finish = () => { $('#loader').classList.add('done'); document.body.classList.add('loaded'); };
+  window.addEventListener('load', () => setTimeout(finish, reduce ? 0 : 1300));
+  setTimeout(finish, 4000); // fallback
+
+  // Header, progress, back-to-top
+  const header = $('#header'), prog = $('#progress'), top = $('.to-top'), ring = $('.to-top .ring circle');
+  let lastY = 0;
+  const onScroll = () => {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight, p = max ? y / max : 0;
+    header.classList.toggle('scrolled', y > 60);
+    header.classList.toggle('hide', y > lastY && y > 600 && !document.body.classList.contains('menu-open'));
+    lastY = y;
+    prog.style.width = p * 100 + '%';
+    top.classList.toggle('show', y > 700);
+    ring.style.strokeDashoffset = 145 - 145 * p;
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Mobile menu
+  $('.burger').addEventListener('click', () => document.body.classList.toggle('menu-open'));
+  $$('.mobile-menu a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -60px 0px' });
+  $$('.reveal, .reveal-img, .stagger').forEach(el => io.observe(el));
+
+  // Counters
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, to = +el.dataset.to, t0 = performance.now(), d = 1800;
+    const step = t => { const k = Math.min((t - t0) / d, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  $$('.count').forEach(c => cio.observe(c));
+
+  if (!reduce) {
+    // Parallax
+    const px = $$('[data-parallax]'), pin = $$('[data-parallax-inner]');
+    const par = () => {
+      px.forEach(el => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; el.style.transform = `translate3d(0,${(r.top) * -el.dataset.parallax}px,0)`; });
+      pin.forEach(el => { const r = el.parentElement.getBoundingClientRect(); el.style.transform = `translate3d(0,${(r.top - innerHeight / 2) * el.dataset.parallaxInner - 40}px,0)`; });
+      requestAnimationFrame(par);
+    };
+    requestAnimationFrame(par);
+
+    // Tilt cards
+    if (matchMedia('(hover:hover)').matches) {
+      $$('.tilt').forEach(c => {
+        c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`; });
+        c.addEventListener('mouseleave', () => c.style.transform = '');
+      });
+      // Magnetic buttons
+      $$('.magnetic').forEach(b => {
+        b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+        b.addEventListener('mouseleave', () => b.style.transform = '');
+      });
+      // Custom cursor
+      const cur = $('.cursor'), cr = $('.cursor-ring'); let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+      addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`; });
+      (function loop() { rx += (mx - rx) * .15; ry += (my - ry) * .15; cr.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
+      $$('a, button, .g-item, .room').forEach(el => { el.addEventListener('mouseenter', () => document.body.classList.add('hovering')); el.addEventListener('mouseleave', () => document.body.classList.remove('hovering')); });
+    }
+  }
+
+  // Reviews slider
+  const rvs = $$('.rv'), dots = $$('.dot'); let ri = 0, timer;
+  const show = i => { ri = (i + rvs.length) % rvs.length; rvs.forEach((r, k) => r.classList.toggle('active', k === ri)); dots.forEach((d, k) => d.classList.toggle('active', k === ri)); };
+  const auto = () => { clearInterval(timer); timer = setInterval(() => show(ri + 1), 6500); };
+  dots.forEach((d, k) => d.addEventListener('click', () => { show(k); auto(); })); auto();
+
+  // Lightbox
+  const lb = $('#lightbox'), lbImg = $('img', lb), items = $$('.g-item img'); let li = 0;
+  const open = i => { li = (i + items.length) % items.length; lbImg.src = items[li].src; lbImg.alt = items[li].alt; lb.classList.add('open'); };
+  items.forEach((im, i) => im.parentElement.addEventListener('click', () => open(i)));
+  $('.lb-close').onclick = () => lb.classList.remove('open');
+  $('.lb-prev').onclick = e => { e.stopPropagation(); open(li - 1); };
+  $('.lb-next').onclick = e => { e.stopPropagation(); open(li + 1); };
+  lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+  addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') lb.classList.remove('open'); if (e.key === 'ArrowLeft') open(li - 1); if (e.key === 'ArrowRight') open(li + 1); });
+
+  // WhatsApp bubble
+  const bub = $('#waBubble');
+  setTimeout(() => bub.classList.add('show'), 5000);
+  setTimeout(() => bub.classList.remove('show'), 13000);
+})();
+</script>
+</body>
+</html>
