@@ -158,17 +158,15 @@ body.menu-open .mobile-menu a{opacity:1;transform:none}
 
 /* ---------- Experiences ---------- */
 .exp{padding:clamp(6rem,12vw,10rem) 0}
-.exp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(27,27,24,.1);border:1px solid rgba(27,27,24,.1);border-radius:var(--radius);overflow:hidden}
-.exp-card{background:var(--cream);padding:2.4rem 2rem;position:relative;overflow:hidden;isolation:isolate;transition:color .5s}
-.exp-card::before{content:"";position:absolute;inset:0;background:var(--forest);z-index:-1;clip-path:circle(0 at 0 0);transition:clip-path .8s var(--ease)}
-.exp-card:hover::before{clip-path:circle(150% at 0 0)}
-.exp-card:hover{color:var(--cream)}
-.exp-card:hover p{color:rgba(246,241,231,.7)}
-.exp-icon{width:72px;height:72px;border-radius:20px;background:var(--sand);display:grid;place-items:center;margin-bottom:1.6rem;transition:background .5s,transform .6s var(--ease)}
-.exp-card:hover .exp-icon{background:var(--gold);transform:rotate(-8deg) scale(1.05)}
-.exp-icon svg{width:40px;height:40px;stroke:var(--forest);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.exp-card h3{font-size:1.65rem;margin-bottom:.5rem}
-.exp-card p{font-size:.9rem;color:var(--muted);transition:color .5s}
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.exp-card{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3.4;color:var(--cream);isolation:isolate;box-shadow:0 30px 60px -40px rgba(20,38,28,.6)}
+.exp-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
+.exp-card:hover img{transform:scale(1.08)}
+.exp-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,20,14,0) 35%,rgba(10,20,14,.88))}
+.exp-body{position:absolute;inset:auto 0 0;padding:1.8rem}
+.exp-card h3{font-size:1.9rem;margin-bottom:.4rem}
+.exp-card p{font-size:.9rem;color:rgba(246,241,231,.82);max-width:34ch}
+.exp-tag{position:absolute;top:1.2rem;left:1.2rem;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:.45rem .9rem;border-radius:100px;background:rgba(20,38,28,.55);backdrop-filter:blur(8px);color:var(--gold)}
 
 /* ---------- Parallax quote ---------- */
 .quote-band{height:80vh;min-height:520px;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--cream)}
@@ -516,14 +514,12 @@ footer.site a:hover{color:var(--gold)}
       <p class="lead">Lazer incluso para toda a família — do primeiro café da manhã até o último mergulho no rio.</p>
     </div>
     <div class="exp-grid stagger">
-      <div class="exp-card"><div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M5 20v-5l2-4 4-1 3-5 2 1-1 3 3 2 2 4-2 1-2-2-3 1v5M8 20v-4M5 11l-2 1"/></svg></div><h3>Passeio a cavalo</h3><p>Cavalgadas tranquilas pelas trilhas da fazenda, incluídas no pacote.</p></div>
-      <div class="exp-card"><div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M12 3v8M8 7l4-4 4 4"/></svg></div><h3>Banho de rio</h3><p>Águas do Rio Caí ao lado do hotel para refrescar os dias de calor.</p></div>
-      <div class="exp-card"><div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M3 12c3-4 8-5 12-2l4-3v10l-4-3c-4 3-9 2-12-2zM8 11.5h.01"/></svg></div><h3>Pesca</h3><p>Pesque dentro do rio ou nas margens, num cenário de serra.</p></div>
-      <div class="exp-card"><div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M2 18l4-2 4 2 4-2 4 2 4-2M5 16V9l7-5 7 5v7M10 16v-4h4v4"/></svg></div><h3>Passeio de barco</h3><p>Navegue pelo rio e veja a fazenda de um ângulo diferente.</p></div>
-      <div class="exp-card"><div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M12 22V12M12 12C12 7 8 4 4 4c0 5 3 8 8 8zM12 12c0-5 4-8 8-8 0 5-3 8-8 8zM12 17c-2-1-4-1-6 0"/></svg></div><h3>Trilhas</h3><p>Caminhos entre a mata nativa, ideais para desconectar.</p></div>
-      <div class="exp-card"><div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M7 14V5a2 2 0 0 1 4 0M13 14V5a2 2 0 0 1 4 0M7 8h6M7 11h6"/></svg></div><h3>Piscina</h3><p>Piscina ao ar livre com espreguiçadeiras e muito verde ao redor.</p></div>
-      <div class="exp-card"><div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-1 1-1.5 1-2.5M12 7c0-1 1-1.5 1-2.5M16 7c0-1 1-1.5 1-2.5"/></svg></div><h3>Comida caseira</h3><p>Café colonial e almoço saboroso com vários pratos quentes e sobremesas.</p></div>
-      <div class="exp-card"><div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6M4 13h16"/></svg></div><h3>Lazer infantil</h3><p>Playground, quadra de esportes, pomar e espaço ao ar livre para as crianças.</p></div>
+      <div class="exp-card"><img loading="lazy" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/17/9a/cd/0b/hotel-fazenda-vale-real.jpg?w=1100&h=-1&s=1" alt="Rio Caí ao lado do hotel"><span class="exp-tag">Rio Caí</span><div class="exp-body"><h3>Banho de rio, pesca e barco</h3><p>Águas do Rio Caí ao lado do hotel para nadar, pescar e passear de barco.</p></div></div>
+      <div class="exp-card"><img loading="lazy" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/13/32/6f/4a/hotel-fazenda-vale-real.jpg?w=1200&h=-1&s=1" alt="Pomar e montanhas da fazenda"><span class="exp-tag">Natureza</span><div class="exp-body"><h3>Cavalgadas e trilhas</h3><p>Passeio a cavalo incluso e caminhos entre a mata nativa e o pomar.</p></div></div>
+      <div class="exp-card"><img loading="lazy" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/65/8d/99/piscina.jpg?w=1200&h=-1&s=1" alt="Piscina com espreguiçadeiras"><span class="exp-tag">Lazer</span><div class="exp-body"><h3>Piscina</h3><p>Piscina ao ar livre com espreguiçadeiras e muito verde ao redor.</p></div></div>
+      <div class="exp-card"><img loading="lazy" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/12/98/21/hotel-fazenda-vale-real.jpg?w=1200&h=-1&s=1" alt="Mesa de café colonial"><span class="exp-tag">Gastronomia</span><div class="exp-body"><h3>Café colonial</h3><p>Café da manhã farto e caseiro, servido no sábado e no domingo.</p></div></div>
+      <div class="exp-card"><img loading="lazy" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/12/98/49/hotel-fazenda-vale-real.jpg?w=1200&h=-1&s=1" alt="Buffet de comida caseira"><span class="exp-tag">Gastronomia</span><div class="exp-body"><h3>Almoço caseiro</h3><p>Buffet saboroso com vários pratos quentes e sobremesas.</p></div></div>
+      <div class="exp-card"><img loading="lazy" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/41/4d/0f/hotel-fazenda-vale-real.jpg?w=1200&h=-1&s=1" alt="Playground e quadra de esportes"><span class="exp-tag">Família</span><div class="exp-body"><h3>Playground e quadra</h3><p>Playground, quadra de esportes e espaço ao ar livre para as crianças.</p></div></div>
     </div>
   </div>
 </section>
