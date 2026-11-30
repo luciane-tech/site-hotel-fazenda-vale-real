@@ -143,13 +143,11 @@ body.menu-open .mobile-menu a{opacity:1;transform:none}
 .room::before{content:"";position:absolute;top:0;left:2.2rem;right:2.2rem;height:2px;background:linear-gradient(90deg,var(--gold),var(--terra));transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
 .room:hover{transform:translateY(-8px);border-color:rgba(201,164,92,.6);box-shadow:0 40px 70px -40px rgba(0,0,0,.7)}
 .room:hover::before{transform:scaleX(1)}
-.room-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2rem}
-.room-big{font-family:var(--serif);font-size:4.4rem;line-height:.8;color:rgba(201,164,92,.35);transition:color .5s}
-.room:hover .room-big{color:var(--gold)}
+.room-top{display:flex;margin-bottom:1.6rem}
 .room-num{font-size:.72rem;letter-spacing:.3em;color:var(--gold);font-weight:600;padding:.45rem .9rem;border:1px solid rgba(201,164,92,.4);border-radius:100px}
 .room h3{font-size:2.3rem;margin-bottom:.7rem}
 .room-desc{font-size:.93rem;color:rgba(246,241,231,.68);margin-bottom:1.6rem}
-.room ul{list-style:none;display:grid;gap:.75rem;padding-top:1.4rem;border-top:1px solid rgba(246,241,231,.12);flex:1}
+.room ul{list-style:none;display:grid;gap:.75rem;padding-top:1.4rem;border-top:1px solid rgba(246,241,231,.12);flex:1;align-content:start}
 .room li{display:flex;gap:.7rem;align-items:center;font-size:.9rem;color:rgba(246,241,231,.85)}
 .room li svg{width:18px;height:18px;flex:none;stroke:var(--gold)}
 .room .book{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;margin-top:2rem;padding:.95rem 1.4rem;border-radius:100px;border:1px solid rgba(201,164,92,.55);font-size:.86rem;font-weight:600;color:var(--gold);transition:background .4s,color .4s}
@@ -471,21 +469,21 @@ footer.site a:hover{color:var(--gold)}
     </div>
     <div class="rooms-grid stagger">
       <a class="room tilt" href="https://wa.me/5551981507256?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20o%20Quarto%20com%20Hidro." target="_blank" rel="noopener">
-        <div class="room-top"><span class="room-big">01</span><span class="room-num">PREMIUM</span></div>
+        <div class="room-top"><span class="room-num">PREMIUM</span></div>
         <h3>Quarto c/ Hidro</h3>
         <p class="room-desc">Nosso quarto mais especial, com banheira de hidromassagem para relaxar depois de um dia na natureza.</p>
         <ul><li><svg><use href="#i-check"/></svg>Banheira de hidromassagem</li><li><svg><use href="#i-check"/></svg>Café da manhã incluso</li><li><svg><use href="#i-check"/></svg>Ideal para casais</li></ul>
         <span class="book">Reservar pelo WhatsApp <svg><use href="#i-arrow"/></svg></span>
       </a>
       <a class="room tilt" href="https://wa.me/5551981507256?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20o%20Quarto%20com%20Ar." target="_blank" rel="noopener">
-        <div class="room-top"><span class="room-big">02</span><span class="room-num">CONFORTO</span></div>
+        <div class="room-top"><span class="room-num">CONFORTO</span></div>
         <h3>Quarto c/ Ar</h3>
         <p class="room-desc">Climatizado e aconchegante, com janela para o verde da fazenda. Conforto em qualquer estação.</p>
         <ul><li><svg><use href="#i-check"/></svg>Ar-condicionado</li><li><svg><use href="#i-check"/></svg>Vista para a natureza</li><li><svg><use href="#i-check"/></svg>Café da manhã incluso</li></ul>
         <span class="book">Reservar pelo WhatsApp <svg><use href="#i-arrow"/></svg></span>
       </a>
       <a class="room tilt" href="https://wa.me/5551981507256?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20o%20Quarto%20Comum." target="_blank" rel="noopener">
-        <div class="room-top"><span class="room-big">03</span><span class="room-num">CLÁSSICO</span></div>
+        <div class="room-top"><span class="room-num">CLÁSSICO</span></div>
         <h3>Quarto Comum</h3>
         <p class="room-desc">Simples e acolhedor, perfeito para quem quer aproveitar a fazenda pagando menos.</p>
         <ul><li><svg><use href="#i-check"/></svg>Simples e aconchegante</li><li><svg><use href="#i-check"/></svg>Ótimo custo-benefício</li><li><svg><use href="#i-check"/></svg>Ótimo para famílias</li></ul>
