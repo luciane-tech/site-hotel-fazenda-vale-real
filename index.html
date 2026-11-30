@@ -22,7 +22,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
@@ -134,7 +134,7 @@ body.menu-open .mobile-menu a{opacity:1;transform:none}
 .stat>span{display:block;font-size:.82rem;color:var(--muted);margin-top:.4rem}
 
 /* ---------- Rooms ---------- */
-.rooms{background:var(--forest);color:var(--cream);padding:clamp(6rem,12vw,10rem) 0;overflow:hidden}
+.rooms{background:var(--forest);color:var(--cream);padding:clamp(6rem,12vw,10rem) 0;overflow:hidden;overflow:clip}
 .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:4rem;flex-wrap:wrap}
 .rooms .lead{color:rgba(246,241,231,.65)}
 .rooms .eyebrow{color:var(--gold)}
@@ -323,7 +323,22 @@ footer.site a:hover{color:var(--gold)}
 }
 @media (max-width:900px){
   .float-social{display:none}
+  .to-top{display:none}
   .wa-bubble{display:none}
+}
+/* Celular: cards se sobrepõem ao rolar (efeito pilha) */
+@media (max-width:640px){
+  .exp-grid,.rooms-grid{display:block}
+  .exp-card,.room{position:sticky;top:84px;margin-bottom:1.4rem;transform-origin:center top;will-change:transform}
+  .exp-card{aspect-ratio:4/4.8;box-shadow:0 -14px 40px -18px rgba(0,0,0,.55)}
+  .room{box-shadow:0 -14px 40px -18px rgba(0,0,0,.7)}
+  .exp-card:nth-child(2),.room:nth-child(2){top:98px}
+  .exp-card:nth-child(3),.room:nth-child(3){top:112px}
+  .exp-card:nth-child(4){top:126px}
+  .exp-card:nth-child(5){top:140px}
+  .exp-card:nth-child(6){top:154px}
+  .room:hover{transform:none}
+  .exp-grid.in>.exp-card,.rooms-grid.in>.room{transition:opacity .9s var(--ease)}
 }
 @media (max-width:640px){
   .stats{grid-template-columns:1fr 1fr 1fr;gap:1rem}
@@ -738,6 +753,24 @@ footer.site a:hover{color:var(--gold)}
     }
 
   }
+
+  // Celular: o card de baixo encolhe um pouco quando o próximo passa por cima
+  const stackMQ = matchMedia('(max-width:640px)');
+  const stacks = [$$('.exp-card'), $$('.room')];
+  let stTick = false;
+  const stack = () => {
+    stTick = false;
+    stacks.forEach(cards => cards.forEach((c, i) => {
+      if (!stackMQ.matches || reduce) { c.style.transform = ''; return; }
+      const next = cards[i + 1];
+      if (!next) return;
+      const r = c.getBoundingClientRect(), rn = next.getBoundingClientRect();
+      const k = Math.min(Math.max((r.bottom - rn.top) / r.height, 0), 1);
+      c.style.transform = k ? `scale(${(1 - k * .07).toFixed(3)})` : '';
+    }));
+  };
+  addEventListener('scroll', () => { if (!stTick) { stTick = true; requestAnimationFrame(stack); } }, { passive: true });
+  addEventListener('resize', stack);
 
   // Reviews slider
   const rvs = $$('.rv'), dots = $$('.dot'); let ri = 0, timer;
