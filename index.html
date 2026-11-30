@@ -85,9 +85,10 @@ body.menu-open .mobile-menu a{opacity:1;transform:none}
 /* ---------- Hero ---------- */
 .hero{height:100svh;min-height:640px;position:relative;overflow:hidden;color:var(--cream);display:flex;align-items:flex-end}
 .hero-media{position:absolute;inset:-8% 0;will-change:transform}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:kenburns 22s ease-in-out infinite alternate}
-@keyframes kenburns{from{transform:scale(1.05)}to{transform:scale(1.18) translate(-1.5%,-1%)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,38,28,.55) 0%,rgba(20,38,28,.15) 35%,rgba(20,38,28,.85) 100%)}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:heropan 32s ease-in-out infinite alternate;will-change:transform}
+@keyframes heropan{0%{transform:scale(1.28) translate(6%,2%)}50%{transform:scale(1.2) translate(0,-2%)}100%{transform:scale(1.28) translate(-6%,1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,26,19,.72) 0%,rgba(14,26,19,.45) 45%,rgba(14,26,19,.15) 100%),linear-gradient(180deg,rgba(14,26,19,.6) 0%,rgba(14,26,19,.1) 35%,rgba(14,26,19,.85) 100%)}
+@media (prefers-reduced-motion:reduce){.hero-media img{animation:none;transform:scale(1.1)}}
 .hero-inner{position:relative;z-index:2;padding-bottom:12vh}
 .hero .eyebrow{color:var(--gold)}
 .hero h1{font-size:clamp(2.6rem,6.6vw,6.2rem);margin:1.2rem 0 1.6rem}
